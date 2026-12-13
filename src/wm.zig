@@ -138,7 +138,10 @@ pub const Wm = struct {
             .manage_start => wm.manage(),
             .render_start => wm.render(),
             .session_locked => wm.locked = true,
-            .session_unlocked => wm.locked = false,
+            .session_unlocked => {
+                wm.locked = false;
+                wm.focus_dirty = true;
+            },
         }
     }
 
